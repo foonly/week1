@@ -20,13 +20,13 @@ describe("render", () => {
 		{
 			name: "filters",
 			template:
-				'{{ user.title | raw | default:"Mr &" | upper | foo }} {{ user.name.last }}, {{ user.name.first }}, how are you doing {{ time }}?',
+				'{{ user.title | raw | default:"Mr &" | upper | foo }} {{ {{ user.name.last }} }}, {{ user.name.first }}, how are you doing {{ time }}?',
 			data: {
 				user: { name: { first: "Sven", last: "Duva" } },
 				time: "today",
 				count: 5,
 			},
-			expected: "MR & Duva, Sven, how are you doing today?",
+			expected: "MR &  Duva, Sven, how are you doing today?",
 		},
 	])("$name", ({ template, data, expected }) => {
 		expect(render(template, data)).toBe(expected);
